@@ -20,7 +20,7 @@ export function gradeQuiz(quiz: any, userAnswers: { id: string; answer: string }
       is_correct: given === correct
     } as GradeItem;
   });
-  const correct = result.filter(r => r.is_correct).length;
+  const correct = result.filter((r: GradeItem) => r.is_correct).length;
   return { total: quiz.questions.length, correct, per_question: result };
 }
 

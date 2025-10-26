@@ -10,7 +10,7 @@ function chunkText(str: string, size = 12000) {
 }
 
 export async function POST(req: Request) {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   // 1️⃣ Auth
   const {

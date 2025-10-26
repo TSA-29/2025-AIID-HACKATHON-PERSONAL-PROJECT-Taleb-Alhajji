@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 export default function SoloSessionDetail() {
   const { sessionId } = useParams() as { sessionId: string };
   const [item, setItem] = useState<any>(null);

@@ -5,6 +5,9 @@ import Link from "next/link";
 import { createClient } from "@/src/lib/supabase/client";
 import TeacherGate from "@/src/components/TeacherGate";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 type Classroom = { id: string; name: string; created_at: string; join_code?: string };
 
 export default function TeacherClassrooms() {

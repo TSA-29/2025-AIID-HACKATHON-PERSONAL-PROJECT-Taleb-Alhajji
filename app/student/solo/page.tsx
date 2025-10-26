@@ -1,10 +1,13 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import dynamicImport from "next/dynamic";
 import QuizV2Result from "@/components/quiz/QuizV2Result";
 
-const QuizV2Display = dynamic(() => import("@/components/quiz/QuizV2Display"), { ssr: false });
+const QuizV2Display = dynamicImport(() => import("@/components/quiz/QuizV2Display"), { ssr: false });
+
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
 
 export default function SoloPage() {
   const [topic, setTopic] = useState("");

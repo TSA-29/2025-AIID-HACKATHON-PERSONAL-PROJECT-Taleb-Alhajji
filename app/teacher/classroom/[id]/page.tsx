@@ -19,6 +19,9 @@ import type { Classroom } from "@/src/lib/supabase/types";
 import TeacherGate from "@/src/components/TeacherGate";
 import StudentResultsView from "@/components/teacher/StudentResultsView";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 interface StudentMember {
   student_id: string;
   display_name: string | null;
@@ -82,7 +85,7 @@ export default function ClassroomPage() {
         schema: "public",
         table: "run_questions",
         filter: `run_id=eq.${runId}`,
-      }, (payload) => {
+      }, (payload: any) => {
         const q = (payload.new as any)?.question_data;
         const blocks = q?.blocks || q?.questions || [];
         if (blocks.length > 0) {

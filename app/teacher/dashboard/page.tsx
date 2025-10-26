@@ -8,6 +8,9 @@
 import Link from "next/link";
 import TeacherGate from "@/src/components/TeacherGate";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 export default function TeacherDashboard() {
   return (
     <TeacherGate>

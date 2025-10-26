@@ -14,7 +14,7 @@ export async function GET(_req: NextRequest) {
 
   const items = (rows ?? []).map(r => ({
     submissionId: r.id,
-    topic: r.classroom_runs?.topic ?? "Untitled",
+    topic: (r as any).classroom_runs?.topic ?? "Untitled",
     classroomName: (r as any).classrooms?.name ?? "Classroom",
     taken_at: r.created_at,
     total: r.result?.total ?? 0,

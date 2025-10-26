@@ -14,6 +14,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/src/lib/supabase/client";
 
+// Force dynamic rendering to avoid build-time prerendering issues with Supabase
+export const dynamic = 'force-dynamic';
+
 export default function JoinPage() {
   const [code, setCode] = useState("");
   const [joining, setJoining] = useState(false);

@@ -25,6 +25,9 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/src/lib/supabase/client";
 import { UserRole, profileToUser, setUser } from "@/src/lib/user";
 
+// Force dynamic rendering to avoid build-time prerendering issues with Supabase
+export const dynamic = 'force-dynamic';
+
 export default function AuthPage() {
   const supabase = createClient();
   const router = useRouter();
@@ -163,7 +166,7 @@ export default function AuthPage() {
     <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-blue-50 to-indigo-50">
       <div className="w-full max-w-md space-y-6 rounded-2xl border bg-white shadow-lg p-8">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-gray-900">Welcome to GenInterLearnAI</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Welcome to StudyBuddy!</h1>
           <p className="text-gray-600 mt-2">AI-powered interactive learning platform</p>
         </div>
         

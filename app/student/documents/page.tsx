@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import { getUser } from "@/src/lib/user";
 import Link from "next/link";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 interface Document {
   id: string;
   file_name: string;

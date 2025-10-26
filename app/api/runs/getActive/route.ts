@@ -3,7 +3,7 @@ import { createServerClient } from "@/src/lib/supabase/server"
 
 export async function POST(req: Request) {
   try {
-    const supabase = createServerClient()
+    const supabase = await createServerClient()
     const { classroomId } = await req.json()
     if (!classroomId)
       return NextResponse.json({ error: "Missing classroomId" }, { status: 400 })

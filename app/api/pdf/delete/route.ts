@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@/src/lib/supabase/server";
 
 export async function DELETE(req: Request) {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   // Auth check
   const {

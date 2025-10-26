@@ -2,6 +2,10 @@
 
 An AI-powered interactive learning platform designed for primary and middle school education. Teachers can create engaging classrooms and generate personalized quizzes instantly, while students learn at their own pace with smart, adaptive AI-generated content.
 
+## 🌐 Live Demo
+
+**[study-buddy.zeabur.app](https://study-buddy.zeabur.app)**
+
 ---
 
 ## 📖 Brief Introduction

@@ -7,6 +7,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import TeacherGate from "@/src/components/TeacherGate";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 type SimpleRun = {
   id: string;
   topic: string;

@@ -3,6 +3,9 @@ import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { loadStudentAttempts, computeStudentStats } from "@/src/lib/classStats";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 type Rec = { title: string; url: string; why: string; type: "video" | "article" | "exercise" };
 
 export default function StudentDetail() {

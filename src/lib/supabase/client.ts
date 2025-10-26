@@ -10,10 +10,20 @@ export type Profile = {
 };
 
 export function createClient() {
-  return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  
+  // During build time prerendering, env vars might not be available
+  // Return a dummy client that won't be used
+  if (!url || !key) {
+    if (typeof window === 'undefined') {
+      // Server-side during build - return dummy client
+      return null as any;
+    }
+    throw new Error('Supabase URL and API key are required');
+  }
+  
+  return createBrowserClient(url, key);
 }
 
 /**

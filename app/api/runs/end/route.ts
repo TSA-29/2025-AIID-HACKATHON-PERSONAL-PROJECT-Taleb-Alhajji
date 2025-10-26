@@ -3,7 +3,7 @@ import { createServerClient } from "@/src/lib/supabase/server";
 
 export async function POST(req: Request) {
   try {
-    const supabase = createServerClient();
+    const supabase = await createServerClient();
     const { runId } = await req.json();
     if (!runId) return NextResponse.json({ error: "runId required" }, { status: 400 });
 

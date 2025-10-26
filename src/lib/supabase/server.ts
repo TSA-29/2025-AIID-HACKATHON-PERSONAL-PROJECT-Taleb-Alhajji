@@ -24,8 +24,8 @@ export type Profile = {
  * Creates a Supabase client for server-side operations.
  * Uses Next.js cookies for authentication state.
  */
-export function createServerClient() {
-  const cookieStore = cookies();
+export async function createServerClient() {
+  const cookieStore = await cookies();
 
   return createSupabaseServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -59,7 +59,7 @@ export function createServerClient() {
  * but this handles the edge case where it doesn't exist yet.
  */
 export async function getProfile(): Promise<Profile | null> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   
   // Get current user
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -88,7 +88,7 @@ export async function getProfile(): Promise<Profile | null> {
  * Returns the profile or null if not authenticated.
  */
 export async function ensureProfile(role: 'teacher' | 'student' = 'student', displayName?: string): Promise<Profile | null> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   
   // Get current user
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -132,7 +132,7 @@ export async function ensureProfile(role: 'teacher' | 'student' = 'student', dis
  * Returns null if not authenticated.
  */
 export async function getCurrentUserId(): Promise<string | null> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   const { data: { user }, error } = await supabase.auth.getUser();
   
   if (error || !user) {

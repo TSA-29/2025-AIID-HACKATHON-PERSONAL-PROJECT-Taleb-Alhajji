@@ -12,14 +12,17 @@
  */
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import dynamic from "next/dynamic";
+import dynamicImport from "next/dynamic";
 import { createClient, getProfile, type Profile } from "@/src/lib/supabase/client";
 import type { Classroom } from "@/src/lib/supabase/types";
 import StudentGate from "@/src/components/StudentGate";
 import { supabase } from "@/lib/supabase/browser";
 
-const QuizV2Display = dynamic(() => import("@/components/quiz/QuizV2Display"), { ssr: false });
-const QuizV2Result = dynamic(() => import("@/components/quiz/QuizV2Result"), { ssr: false });
+const QuizV2Display = dynamicImport(() => import("@/components/quiz/QuizV2Display"), { ssr: false });
+const QuizV2Result = dynamicImport(() => import("@/components/quiz/QuizV2Result"), { ssr: false });
+
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
 
 // Answer types
 type FillAns  = { type: "fill";  text: string };
@@ -182,13 +185,13 @@ export default function StudentClassroomPage() {
       .on(
         "postgres_changes",
         {
-          event: "UPDATE",
-          schema: "public",
-          table: "classroom_runs",
-          filter: `classroom_id=eq.${params.id}`,
-        },
-        (payload) => {
-          const row = payload.new as { status?: string };
+        event: "UPDATE",
+        schema: "public",
+        table: "classroom_runs",
+        filter: `classroom_id=eq.${params.id}`,
+      },
+      (payload: any) => {
+        const row = payload.new as { status?: string };
           if (row?.status === "ended") {
             setSessionData({ active: false });
             setShowQuiz(false);
@@ -239,7 +242,7 @@ export default function StudentClassroomPage() {
         schema: "public",
         table: "run_questions",
         filter: `run_id=eq.${runId}`,
-      }, (payload) => {
+      }, (payload: any) => {
         const q = (payload.new as any)?.question_data;
         if (q?.questions) setV2Quiz(q);
       })

@@ -69,7 +69,7 @@ export default function StudentResultsView({ runId, isActive }: StudentResultsVi
           table: "run_submissions",
           filter: `run_id=eq.${runId}`,
         },
-        (payload) => {
+        (payload: any) => {
           console.log("📊 New submission detected:", payload);
           loadStudentResults();
         }

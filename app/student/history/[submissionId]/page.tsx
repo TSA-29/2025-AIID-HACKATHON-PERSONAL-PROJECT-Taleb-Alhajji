@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 export default function SubmissionDetail() {
   const { submissionId } = useParams() as { submissionId: string };
   const [item, setItem] = useState<any>(null);

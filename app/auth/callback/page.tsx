@@ -18,6 +18,9 @@ import { createClient } from "@/src/lib/supabase/client";
 import { profileToUser, setUser } from "@/src/lib/user";
 import Link from "next/link";
 
+// Force dynamic rendering to avoid build-time prerendering issues with Supabase
+export const dynamic = 'force-dynamic';
+
 export default function AuthCallbackPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);

@@ -49,7 +49,7 @@ async function callGLMScore(payload: {
 
 export async function POST(req: Request) {
   try {
-    const supabase = createServerClient();
+    const supabase = await createServerClient();
     const { runId, classroomId, answers } = await req.json();
 
     if (!runId || !classroomId || !answers)

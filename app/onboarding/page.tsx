@@ -5,6 +5,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserRole, setUser, ensureUser } from "@/src/lib/user";
 
+// Force dynamic rendering for authenticated pages
+export const dynamic = 'force-dynamic';
+
 export default function Onboarding() {
   const router = useRouter();
   const existing = typeof window !== "undefined" ? ensureUser() : null;
